@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    <style>
+        body {
+            padding: 1rem;
+        }
+        nav {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+        nav ul {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+        nav li {
+            list-style-type: none;
+        }
+        nav a {
+            text-decoration: none;
+        }
+    </style>
+    {% block style %}{% endblock style %}
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'profile' %}">Profile</a></li>
+            
+            {% if request.user.user_type == "Recruiter" %}
+                <li><a href="{% url 'postJob' %}">Post Job</a></li>
+            {% endif %}
+                
+
+            {% if request.user.username %}
+            
+            {% endif %}
+        </ul>
+        
+        {% if request.user.username %}
+            <a href="{% url 'logout' %}">Log out</a>
+        {% else %}
+            <a href="{% url 'login' %}">Log In</a>
+        {% endif %}
+            
+    </nav>
+    {% block body %}{% endblock body %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+ 
+
+ 
+<div>
+    <h1>Create Job Post</h1>
+    <form method="POST">{% csrf_token %}
+        {{form}}
+        <input type="submit">
+    </form>
+</div>
+ 
+{% endblock body %}

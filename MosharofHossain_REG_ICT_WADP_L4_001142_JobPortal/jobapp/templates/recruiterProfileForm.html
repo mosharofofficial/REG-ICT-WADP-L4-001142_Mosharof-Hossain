@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+{% if data %}
+<div>
+    <h1>{{data.display_name}}</h1>
+</div>
+
+{% else %}
+<div>
+    <h1>Create Your Profile</h1>
+    <form method="POST">{% csrf_token %}
+        {{form}}
+        <input type="submit">
+    </form>
+</div>
+{% endif %}
+{% endblock body %}
